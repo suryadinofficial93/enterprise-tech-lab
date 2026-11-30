@@ -1,0 +1,113 @@
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#overview" aria-label="Enterprise Tech Lab home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27 9.8v12.4l-11 6.3-11-6.3V9.8l11-6.3Z" stroke="currentColor" stroke-width="1.7"/><path d="m11.3 12.2 4.7-2.7 4.7 2.7v7.6L16 22.5l-4.7-2.7v-7.6Z" stroke="currentColor" stroke-width="1.7"/><path d="M16 9.5v13M11.5 12.4l9 7.2m0-7.2-9 7.2" stroke="currentColor" stroke-width="1.25" opacity=".7"/></svg>
+      </span>
+      <span class="brand-copy"><strong>ENTERPRISE</strong><span>TECH LAB</span></span>
+    </a>
+
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="main-nav">
+      <a class="nav-link active" href="#overview" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span>Overview</span><span class="nav-indicator"></span>
+      </a>
+      <a class="nav-link" href="#system-health" (click)="$event.preventDefault()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.1-6 4 12 2.1-6H21"/></svg><span>System health</span><span class="nav-count">01</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-divider"></div>
+      <div class="workspace-card">
+        <span class="workspace-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h6l2 2h8v8.8a1.7 1.7 0 0 1-1.7 1.7H5.7A1.7 1.7 0 0 1 4 18.3V7.5Z"/><path d="M4.2 9.5h15.5"/></svg></span>
+        <span><strong>Engineering</strong><small>Workspace</small></span>
+        <svg class="workspace-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar">ET</div><div class="user-copy"><strong>Tech Lab</strong><small>Administrator</small></div>
+        <button class="more-button" type="button" aria-label="More account options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><strong>Overview</strong></div>
+      <div class="topbar-actions">
+        <span class="environment-pill"><span class="environment-dot"></span> LOCAL ENVIRONMENT</span>
+        <span class="topbar-divider"></span>
+        <button class="help-button" type="button" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.9 1.9c-1 .8-1.6 1.2-1.6 2.6M12 17h.01"/></svg></button>
+        <div class="topbar-avatar" aria-label="Enterprise Tech Lab">ET</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <section class="page-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> PLATFORM OBSERVABILITY</div><h1>System health</h1><p class="page-subtitle">A clear view of your application’s availability and performance.</p></div>
+        <button class="refresh-button" type="button" (click)="refreshHealth()" [disabled]="isRefreshing">
+          <svg [class.spinning]="isRefreshing" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.8-3L3 11m0 0V5m0 6h6M4 13a8 8 0 0 0 14.8 3L21 13m0 0v6m0-6h-6"/></svg>
+          {{ isRefreshing ? 'Checking…' : 'Refresh status' }}
+        </button>
+      </section>
+
+      <section class="overview-strip" aria-label="Health check overview">
+        <div class="overview-copy">
+          <div class="overview-label"><span class="live-dot" [class.live-dot-error]="state === 'unhealthy'"></span> LIVE SYSTEM STATUS</div>
+          <h2>{{ health?.applicationName || 'Enterprise Tech Lab' }}</h2>
+          <p>Backend API <span class="muted-separator">/</span> Health endpoint</p>
+          @if (state === 'unhealthy') {
+            <div class="error-message" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg>{{ errorMessage }}</div>
+          }
+        </div>
+        <div class="overview-state" [class.state-good]="state === 'healthy'" [class.state-bad]="state === 'unhealthy'" [class.state-pending]="state === 'loading'">
+          <span class="state-icon" aria-hidden="true">
+            @if (state === 'healthy') { <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4L18.5 8"/></svg> }
+            @else if (state === 'unhealthy') { <svg viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8"/></svg> }
+            @else { <span class="pending-ring"></span> }
+          </span>
+          <span class="state-copy"><strong>{{ state === 'healthy' ? 'Operational' : state === 'unhealthy' ? 'Unavailable' : 'Checking' }}</strong><small>{{ state === 'healthy' ? 'All systems responding' : state === 'unhealthy' ? 'Connection issue detected' : 'Contacting backend API' }}</small></span>
+        </div>
+        <div class="overview-decoration" aria-hidden="true"></div>
+      </section>
+
+      <div class="section-heading"><div><span class="section-kicker">AT A GLANCE</span><h2>Service metrics</h2></div><span class="updated-label">Updates on each health check</span></div>
+
+      <section class="metrics-grid" aria-label="Service metrics">
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon icon-status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 19 6v5.3c0 4.3-2.8 7.4-7 9.2-4.2-1.8-7-4.9-7-9.2V6l7-2.5Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="metric-overline">API STATUS</span></div>
+          <div class="metric-value status-value" [class.text-good]="state === 'healthy'" [class.text-bad]="state === 'unhealthy'">{{ state === 'healthy' ? 'Healthy' : state === 'unhealthy' ? 'Unhealthy' : 'Checking' }}</div>
+          <div class="metric-foot"><span class="tiny-status" [class.tiny-good]="state === 'healthy'" [class.tiny-bad]="state === 'unhealthy'"></span>{{ state === 'healthy' ? 'Endpoint responding normally' : state === 'unhealthy' ? 'Unable to reach endpoint' : 'Waiting for response' }}</div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon icon-latency"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="metric-overline">RESPONSE TIME</span></div>
+          <div class="metric-value">{{ responseTimeMs === null ? '—' : responseTimeMs }}<span class="metric-unit">{{ responseTimeMs === null ? '' : 'ms' }}</span></div>
+          <div class="metric-foot"><span class="foot-neutral">Measured from the browser</span></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon icon-version"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/><path d="m4.5 8.3 7.5 4.2 7.5-4.2M12 12.5v7.7"/></svg></span><span class="metric-overline">APPLICATION VERSION</span></div>
+          <div class="metric-value">{{ health?.version || '—' }}</div>
+          <div class="metric-foot"><span class="foot-neutral">Deployed build</span></div>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-top"><span class="metric-icon icon-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 1.8"/><path d="M8 3.5h8"/></svg></span><span class="metric-overline">LAST HEALTH CHECK</span></div>
+          <div class="metric-value metric-date">{{ lastCheckAt ? (lastCheckAt | date:'MMM d, y · h:mm:ss a') : '—' }}</div>
+          <div class="metric-foot"><span class="foot-neutral">Your local time</span></div>
+        </article>
+      </section>
+
+      <section class="details-card" id="system-health">
+        <div class="details-heading"><div><span class="section-kicker">CONNECTION DETAILS</span><h2>Health endpoint</h2></div><span class="http-method">GET</span></div>
+        <div class="details-row"><div class="detail-label"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4z"/><path d="m7 9 2 2-2 2m4 0h4"/></svg></span><span><strong>Endpoint URL</strong><small>Backend health check route</small></span></div><code>http://localhost:5263/api/health</code></div>
+        <div class="details-row"><div class="detail-label"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span><strong>Server timestamp</strong><small>UTC time reported by the API</small></span></div><code>{{ health?.serverTimestamp ? (($safeNavigationMigration(health?.serverTimestamp) | date:'MMM d, y · h:mm:ss a':'UTC') + ' UTC') : 'Waiting for API response' }}</code></div>
+        <div class="details-row last-row"><div class="detail-label"><span class="detail-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m7 10V5m7 14v-7"/></svg></span><span><strong>Check result</strong><small>Most recent API response</small></span></div><span class="result-pill" [class.result-good]="state === 'healthy'" [class.result-bad]="state === 'unhealthy'"><span></span>{{ state === 'healthy' ? 'Healthy' : state === 'unhealthy' ? 'Unavailable' : 'Checking' }}</span></div>
+      </section>
+
+      <footer class="page-footer"><span><span class="footer-dot"></span> Monitoring is active</span><span>Enterprise Tech Lab <span class="footer-separator">·</span> System Health Monitor</span></footer>
+    </div>
+  </main>
+</div>
