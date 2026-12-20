@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A support operations prototype for triaging customer requests with transparent rules and human review.">
+  <title>Relay · Support Triage Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Relay home"><span class="brand-mark">r.</span><span>relay</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item active" href="#inbox"><span>▤</span> Inbox <b>12</b></a>
+        <a class="nav-item" href="#insights"><span>◷</span> Activity</a>
+        <a class="nav-item" href="#knowledge"><span>▧</span> Knowledge base</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="avatar small">SS</div><div><strong>Suryadin Sahu</strong><small>Support workspace</small></div><span class="dots">···</span></div>
+    </aside>
+
+    <main class="main" id="inbox">
+      <header class="topbar"><div class="crumb">Workspace <span>/</span> Inbox</div><div class="top-actions"><span class="status-dot"></span> All systems operational <button class="icon-button" aria-label="Notifications">♧</button></div></header>
+      <section class="page-heading"><div><div class="eyebrow">MONDAY, 20 DECEMBER</div><h1>Good morning, Suryadin <span>✦</span></h1><p>Here’s what needs your attention today.</p></div><button class="primary" id="newTicket">＋ New ticket</button></section>
+      <section class="metrics" aria-label="Inbox summary">
+        <article class="metric"><div class="metric-label">Open tickets <span>↗</span></div><strong>12</strong><small><i class="green">↓ 18%</i> vs. last week</small></article>
+        <article class="metric"><div class="metric-label">Needs review <span class="review-icon">◉</span></div><strong id="reviewCount">03</strong><small>Human decision required</small></article>
+        <article class="metric"><div class="metric-label">Avg. first response <span>◷</span></div><strong>24<span class="unit">m</span></strong><small><i class="green">↓ 12%</i> vs. last week</small></article>
+        <article class="metric satisfaction"><div class="metric-label">Customer satisfaction <span>☆</span></div><strong>96<span class="unit">%</span></strong><small><span class="stars">★★★★★</span> from 48 responses</small></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel inbox-panel">
+          <div class="panel-heading"><div><h2>Inbox</h2><p>Prioritised by urgency and age</p></div><button class="filter">☷ <span>Filters</span></button></div>
+          <div class="tabs"><button class="tab active">All <span>12</span></button><button class="tab">Mine <span>4</span></button><button class="tab">Unassigned <span>8</span></button></div>
+          <div class="ticket-list" id="ticketList">
+            <button class="ticket selected" data-id="T-1048"><span class="priority high"></span><span class="ticket-copy"><strong>Package marked delivered, but not received</strong><small>Olivia Chen · 8 min ago · Order #48291</small><span class="tag urgent">Delivery issue</span></span><span class="ticket-end"><span class="unread"></span><small>High</small></span></button>
+            <button class="ticket" data-id="T-1047"><span class="priority medium"></span><span class="ticket-copy"><strong>Can I change the delivery address?</strong><small>Marcus Lee · 23 min ago · Order #48276</small><span class="tag">Order update</span></span><span class="ticket-end"><small>Normal</small></span></button>
+            <button class="ticket" data-id="T-1046"><span class="priority low"></span><span class="ticket-copy"><strong>Question about your return window</strong><small>Aisha Patel · 41 min ago · Order #48102</small><span class="tag">Returns</span></span><span class="ticket-end"><small>Low</small></span></button>
+            <button class="ticket" data-id="T-1045"><span class="priority medium"></span><span class="ticket-copy"><strong>Item arrived with a damaged corner</strong><small>Daniel Kim · 1 hr ago · Order #48088</small><span class="tag">Damaged item</span></span><span class="ticket-end"><small>Normal</small></span></button>
+          </div>
+          <button class="load-more">View all 12 tickets <span>→</span></button>
+        </div>
+
+        <div class="panel detail-panel" aria-live="polite">
+          <div class="detail-top"><div><span class="ticket-id">TICKET T-1048</span><span class="pill high-pill">● High priority</span></div><button class="more">···</button></div>
+          <h2 id="detailTitle">Package marked delivered, but not received</h2>
+          <div class="customer"><div class="avatar">OC</div><div><strong id="customerName">Olivia Chen</strong><small>olivia.chen@example.com · Customer since 2023</small></div><button class="outline">View profile</button></div>
+          <div class="order-card"><div class="order-icon">□</div><div><small>ORDER #48291 <span class="order-status">● Delivered</span></small><strong>Everyday Carry Backpack · Navy</strong><span>Placed Dec 16 · $84.00</span></div><button aria-label="Open order">↗</button></div>
+          <div class="conversation"><div class="date-line"><span></span> TODAY, 9:42 AM <span></span></div><div class="message"><p>Hi, the tracking says my package was delivered this morning but I’ve checked the porch and lobby and it’s nowhere to be found. Could you help me figure out where it went?</p><small>Olivia · 9:42 AM</small></div></div>
+          <div class="triage-card"><div class="triage-heading"><span class="spark">✦</span><div><strong>Triage suggestion</strong><small>Transparent rules · human review before sending</small></div><span class="confidence">RULE MATCH</span></div><div class="triage-body"><div class="triage-row"><span>Category</span><strong>Delivery issue</strong></div><div class="triage-row"><span>Suggested priority</span><strong class="red-text">High <small>· delivery dispute</small></strong></div><div class="triage-row"><span>Next step</span><strong>Verify carrier proof of delivery</strong></div></div><div class="triage-note">Customer says delivered order is missing. Check carrier scan and delivery photo before offering a replacement or refund.</div></div>
+          <label class="reply-label" for="replyBox">REPLY DRAFT <span>Editable · approval required</span></label>
+          <textarea id="replyBox" rows="3">Hi Olivia, I’m sorry your package hasn’t turned up. I’ll check the carrier’s delivery details and any proof-of-delivery photo now. Could you also confirm whether anyone else at your address may have accepted it?</textarea>
+          <div class="reply-actions"><button class="secondary" id="editRules">Why this suggestion?</button><button class="primary" id="approveReply">Approve &amp; send</button></div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </section>
+      <footer>Relay support workbench <span>Prototype · Rule-based triage, no external AI or customer data</span></footer>
+    </main>
+  </div>
+  <dialog id="ruleDialog"><div class="dialog-head"><div><span class="eyebrow">DECISION TRACE</span><h2>Why this suggestion?</h2></div><button id="closeDialog" class="icon-button" aria-label="Close">×</button></div><p>The demo matched these phrases in the ticket: <strong>“tracking says delivered”</strong> and <strong>“nowhere to be found”</strong>.</p><ul><li>Category rule: delivered status + not received → Delivery issue</li><li>Priority rule: missing delivered parcel → High</li><li>Safety rule: verify carrier evidence before a refund or replacement</li></ul><p class="dialog-foot">This prototype uses explicit keyword rules. It does not call an AI model, carrier service, or customer database. An agent must review and approve every reply.</p></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
+
